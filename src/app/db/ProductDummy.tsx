@@ -1,5 +1,5 @@
 //  id:number,
-import { SellingProduct } from '@/app/components/TopSelling';
+import { SellingProduct } from '@/app/components/TopSelling/TopSelling';
 //     image:string,
 //     title:string,
 //     price:number,
@@ -120,5 +120,7 @@ Amader™ Cold Press Mustard Oil তৈরি হয় দেশি মাঘ�
 কেন Amader™ কালোজিরা ফুলের?`,
   },
 ];
-
+export async function getProducts():Promise<SellingProduct[]>{
+  return DummySellingProduct
+}
 export default DummySellingProduct;

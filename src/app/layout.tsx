@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Google_Sans } from "next/font/google";
+import { Navbar } from "./components/Navbar";
+import Footer from "./components/Footer";
 import "./globals.css";
 
 const googleSans = Google_Sans({
@@ -21,8 +23,10 @@ export default function RootLayout({
 }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en" className={`h-full antialiased ${googleSans.variable}`}>
-      <body className="min-h-full  overflow-x-hidden bg-global-bg font-google mx-auto">
-        {children}
+      <body className="flex min-h-full flex-col overflow-x-hidden bg-global-bg font-google mx-auto">
+        <Navbar />
+        <main className="flex-1">{children}</main>
+        <Footer />
       </body>
     </html>
   );

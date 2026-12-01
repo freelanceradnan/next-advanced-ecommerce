@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import Title from "./Title";
+import Title from '@/app/components/Title'
 import DummySellingProduct from "@/app/db/ProductDummy";
 import Image from "next/image";
 import { ShoppingCart, Tag, Zap } from "lucide-react";

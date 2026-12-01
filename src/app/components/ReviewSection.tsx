@@ -45,7 +45,7 @@ export default function ReviewSection() {
       className="hero-swiper w-full overflow-hidden rounded-2xl  bg-[#F9F9F9] border-"
     >
       {DummyReviewsData.map((s) => (
-        <SwiperSlide key={s.id} className="!h-full">
+        <SwiperSlide key={s.id} className="!h-full min-h-70">
           <div className="flex h-full flex-col justify-between rounded-xl border-[#EAE2D5] border bg-white p-6 shadow-xs">
             {/* Middle: Review Text */}
             <p className="line-clamp-3 text-[14px] leading-relaxed text-gray-700 sm:text-sm">

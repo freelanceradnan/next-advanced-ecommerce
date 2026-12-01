@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import Link from "next/link";
+import CartBar from './CartSideBar/CartBar';
 
 export interface MenuItems {
   id: number;
@@ -38,7 +39,7 @@ export const menu: MenuItems[] = [
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
-
+  const [openCart,SetOpenCart]=useState(false)
   const visibleMenu = menu.slice(0, 5);
   const extraMenu = menu.slice(5);
 
@@ -57,16 +58,17 @@ export function Navbar() {
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
-
-          <Image
-            src="/images/main_logo.avif"
-            alt="Main Logo"
-            width={80}
-            height={30}
-            priority
-            className="h-auto w-20 sm:w-24"
-          />
-           <a href="#" className="md:hidden flex flex-col items-center justify-center hover:opacity-80">
+<Link href="/" className="inline-block shrink-0">
+  <Image
+    src="/images/main_logo.avif"
+    alt="Brand Name"
+    width={80}
+    height={30}
+    priority
+    className="h-auto w-20"
+  />
+</Link>
+           <a href="/" className="md:hidden flex flex-col items-center justify-center hover:opacity-80">
               <ShoppingCart className="h-4 w-4" />
               <span className="hidden lg:block">cart</span>
             </a>
@@ -121,7 +123,15 @@ export function Navbar() {
 
             <a href="#" className="hidden md:flex flex flex-col items-center justify-center hover:opacity-80">
               <ShoppingCart className="h-4 w-4" />
-              <span className="hidden lg:block">cart</span>
+            <button
+  type="button"
+  onClick={(e) => {
+    e.stopPropagation();
+    SetOpenCart(true);
+  }}
+>
+  Cart
+</button>
             </a>
           </div>
         </div>
@@ -150,13 +160,16 @@ export function Navbar() {
     <div className="relative z-10 w-72 max-w-[80vw] bg-white h-full flex flex-col shadow-xl">
       {/* Drawer Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200 bg-global-bg">
-        <Image
-          src="/images/main_logo.avif"
-          alt="Main Logo"
-          width={80}
-          height={30}
-          className="h-auto w-20"
-        />
+   <a href="/" className="inline-block shrink-0">
+  <Image
+    src="/images/main_logo.avif"
+    alt="Brand Name"
+    width={80}
+    height={30}
+    priority
+    className="h-auto w-20"
+  />
+</a>
         <button
           type="button"
           onClick={() => setMobileMenuOpen(false)}
@@ -296,6 +309,9 @@ export function Navbar() {
             </div>
           )}
         </div>
+        {openCart && (
+  <CartBar onClose={() =>SetOpenCart(false)} />
+)}
       </div>
    </>
   );
