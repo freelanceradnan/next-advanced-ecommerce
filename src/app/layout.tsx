@@ -4,6 +4,7 @@ import { Google_Sans } from "next/font/google";
 import { Navbar } from "./components/Navbar";
 import Footer from "./components/Footer";
 import "./globals.css";
+import ReduxWrapper from "./components/ReduxProvider/ReduxWrapper";
 
 const googleSans = Google_Sans({
   subsets: ["latin"],
@@ -24,9 +25,11 @@ export default function RootLayout({
   return (
     <html lang="en" className={`h-full antialiased ${googleSans.variable}`}>
       <body className="flex min-h-full flex-col overflow-x-hidden bg-global-bg font-google mx-auto">
-        <Navbar />
+       <ReduxWrapper>
+         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+       </ReduxWrapper>
       </body>
     </html>
   );

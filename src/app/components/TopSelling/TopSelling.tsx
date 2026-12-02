@@ -4,6 +4,9 @@ import Title from '@/app/components/Title'
 import DummySellingProduct from "@/app/db/ProductDummy";
 import Image from "next/image";
 import { ShoppingCart, Tag, Zap } from "lucide-react";
+import CartBtn from "../AddToCartBtn/CartBtn";
+import { useSelector } from "react-redux";
+import { RootState } from "@/app/store/store";
 
 export interface ProductSize {
   size: string;
@@ -26,6 +29,7 @@ export interface SellingProduct {
 }
 
 const TopSelling = () => {
+  //  const cart = useSelector((state:RootState) => state.cart);
   return (
     <section className="mx-auto w-full max-w-[1400px] px-4 py-6 bg-[#F9F9F9]">
       <Title text="text-center">TOP SELLING PRODUCTS</Title>
@@ -37,9 +41,9 @@ const TopSelling = () => {
   ? Math.round(((item.mainPrice - item.price) / item.mainPrice) * 100)
   : 0;
        return(
-          <Link
+          <div
   key={item.id}
-  href={`/product/${item.id}`}
+  
   className="group md:flex lg:justify-between rounded-xl bg-[#FFFFFF] p-4 transition hover:shadow-md gap-4 shadow-sm relative"
 >
   {item.topSelling && (
@@ -58,6 +62,7 @@ const TopSelling = () => {
 )}
   <div>
     <div className="relative h-full aspect-square w-full overflow-hidden rounded-lg bg-gray-50">
+     <Link href={`/product/${item.id}`}>
       <Image
         src={item.image}
         alt={item.title}
@@ -65,6 +70,7 @@ const TopSelling = () => {
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
         className="object-cover transition-transform duration-300 group-hover:scale-105"
       />
+     </Link>
     </div>
 
   
@@ -74,7 +80,8 @@ const TopSelling = () => {
      
 
     <h3 className="text-[13px] mt-1 line-clamp-2 md:text-[20px] font-semibold text-gray-900">
-      {item.title}
+      <Link href={`/product/${item.id}`}>  {item.title}</Link>
+    
     </h3>
     
       {item.mainPrice > item.price &&(
@@ -95,12 +102,23 @@ const TopSelling = () => {
         Save ৳{item.mainPrice-item.price}
     </div>
     <div className="flex flex-col gap-4 items-center md:items-start">
-        <button className="md:w-40 border flex gap-1  flex items-center md:text-global-main md:py-2 justify-center bg-global-main md:bg-white text-white w-full md:rounded-xl py-3 rounded-full"><ShoppingCart /><span className="font-bold">Add To Cart</span></button>
+       <CartBtn
+      product={{
+    id: item.id,
+    name: item.title, // or item.name if named differently
+    price: item.price,
+    image: item.image,
+  }}
+      className="md:w-40 border flex gap-1 items-center md:text-global-main md:py-2 justify-center bg-global-main md:bg-white text-white w-full md:rounded-xl py-3 rounded-full"
+    >
+      <ShoppingCart />
+      <span className="font-bold">Add To Cart</span>
+    </CartBtn>
         <button className="hidden w-40 border flex gap-1 rounded-sm md:flex items-center bg-global-main py-2 justify-center text-white"><Zap />Buy Now</button>
     </div>
     
   </div>
-</Link>
+</div>
        )
 })}
       </div>

@@ -16,7 +16,9 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import CartBar from './CartSideBar/CartBar';
-
+import { useDispatch, useSelector } from "react-redux";
+import type { RootState } from "@/app/store/store";
+import { closeCart, openCart } from "../Features/CartSlice";
 export interface MenuItems {
   id: number;
   name: string;
@@ -39,9 +41,10 @@ export const menu: MenuItems[] = [
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
-  const [openCart,SetOpenCart]=useState(false)
+  const dispatch=useDispatch()
   const visibleMenu = menu.slice(0, 5);
   const extraMenu = menu.slice(5);
+ const cart = useSelector((state:RootState) => state.cart);
 
   return (
    <>
@@ -68,10 +71,22 @@ export function Navbar() {
     className="h-auto w-20"
   />
 </Link>
-           <a href="/" className="md:hidden flex flex-col items-center justify-center hover:opacity-80">
-              <ShoppingCart className="h-4 w-4" />
-              <span className="hidden lg:block">cart</span>
-            </a>
+           <div className="relative md:hidden flex flex-col items-center justify-center hover:opacity-80">
+  {cart.items.length > 0 && (
+    <span className="absolute -top-2 right-1 rounded-full bg-red-500 px-1.5 text-xs text-white">
+      {cart.items.length}
+    </span>
+  )}
+
+  <button
+    type="button"
+    onClick={() => dispatch(openCart())}
+    className="flex flex-col items-center justify-center"
+  >
+    <ShoppingCart className="h-4 w-4" />
+    <span>Cart</span>
+  </button>
+</div>
         </div>
 
         {/* Desktop Nav + Search + Utility Actions */}
@@ -121,13 +136,16 @@ export function Navbar() {
               <span className="hidden lg:block">wishlist</span>
             </a>
 
-            <a href="#" className="hidden md:flex flex flex-col items-center justify-center hover:opacity-80">
-              <ShoppingCart className="h-4 w-4" />
+            <a href="#" className="hidden md:flex flex-col items-center justify-center hover:opacity-80 relative cursor-pointer">
+              <span className="absolute -top-2 right-1 bg-red-500 text-white text-xs rounded-full px-1.5">
+        {cart.items.length>0 && cart.items.length}
+        </span>
+                            <ShoppingCart className="h-4 w-4" />
             <button
   type="button"
   onClick={(e) => {
-    e.stopPropagation();
-    SetOpenCart(true);
+    e.stopPropagation(); 
+    dispatch(openCart())
   }}
 >
   Cart
@@ -309,8 +327,11 @@ export function Navbar() {
             </div>
           )}
         </div>
-        {openCart && (
-  <CartBar onClose={() =>SetOpenCart(false)} />
+        
+      </div>
+      <div>
+        {cart.isOpen && (
+  <CartBar />
 )}
       </div>
    </>
