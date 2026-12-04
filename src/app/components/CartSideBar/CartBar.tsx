@@ -1,9 +1,9 @@
 "use client";
 
-import { closeCart } from "@/app/Features/CartSlice";
+import { closeCart, removeProduct, updateQuantity } from "@/app/Features/CartSlice";
 import { RootState } from "@/app/store/store";
 
-import { Delete } from "lucide-react";
+import { Delete, Trash2 } from "lucide-react";
 import Image from "next/image";
 
 import { useDispatch, useSelector } from "react-redux";
@@ -79,25 +79,43 @@ const CartBar = () => {
 
                   <div className="mt-2 flex items-center justify-between gap-2">
                     {/* Quantity Controls */}
-                    <div className="inline-flex items-center rounded-md border border-gray-300">
-                      <button
-                        type="button"
-                        aria-label="Decrease quantity"
-                        className="px-2.5 py-1 text-sm font-medium text-gray-700 hover:bg-gray-100"
-                      >
-                        -
-                      </button>
-                      <span className="min-w-6 text-center text-sm font-medium text-gray-900">
-                        {item.quantity}
-                      </span>
-                      <button
-                        type="button"
-                        aria-label="Increase quantity"
-                        className="px-2.5 py-1 text-sm font-medium text-gray-700 hover:bg-gray-100"
-                      >
-                        +
-                      </button>
-                    </div>
+                   <div className="inline-flex items-center rounded-md border border-gray-300">
+  <button
+    type="button"
+    aria-label="Decrease quantity"
+    className="px-2.5 py-1 text-sm font-medium text-gray-700 hover:bg-gray-100"
+    onClick={() =>
+      dispatch(
+        updateQuantity({
+          id: item.id,
+          quantity: item.quantity - 1,
+        })
+      )
+    }
+  >
+    -
+  </button>
+
+  <span className="min-w-6 text-center text-sm font-medium text-gray-900">
+    {item.quantity}
+  </span>
+
+  <button
+    type="button"
+    aria-label="Increase quantity"
+    className="px-2.5 py-1 text-sm font-medium text-gray-700 hover:bg-gray-100"
+    onClick={() =>
+      dispatch(
+        updateQuantity({
+          id: item.id,
+          quantity: item.quantity + 1,
+        })
+      )
+    }
+  >
+    +
+  </button>
+</div>
 
                     {/* Price */}
                     <div className="text-sm font-semibold text-gray-900">
@@ -112,8 +130,9 @@ const CartBar = () => {
                     type="button"
                     aria-label={`Remove ${item.name}`}
                     className="rounded-md p-1.5 text-gray-400 transition hover:bg-red-50 hover:text-red-600"
+                    onClick={()=>dispatch(removeProduct(item.id))}
                   >
-                    <Delete className="h-4 w-4" />
+                    <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
               </div>

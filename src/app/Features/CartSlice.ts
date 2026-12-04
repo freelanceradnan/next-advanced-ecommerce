@@ -1,7 +1,7 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 export interface CartItem {
-  id: string | number;
+  id: string ;
   name?: string;
   title?: string;
   price: number;
@@ -13,9 +13,17 @@ interface CartState {
   items: CartItem[];
   isOpen: boolean;
 }
-
+const getInitialCart = () => {
+  try {
+    const saved = localStorage.getItem("cart_items");
+    return saved ? JSON.parse(saved) : [];
+  } catch (error) {
+    console.error("Failed to parse cart_items:", error);
+    return [];
+  }
+};
 const initialState: CartState = {
-  items: [],
+  items: getInitialCart(),
   isOpen: false,
 };
 
@@ -25,13 +33,35 @@ const cartSlice = createSlice({
   reducers: {
     addProduct: (state, action: PayloadAction<Omit<CartItem, "quantity">>) => {
       const existingItem = state.items.find(
-        (item) => item.id === action.payload.id
+        (item) => item.id === action.payload.id,
       );
 
       if (existingItem) {
         existingItem.quantity += 1;
+        localStorage.setItem("cart_items", JSON.stringify(state.items));
       } else {
         state.items.push({ ...action.payload, quantity: 1 });
+        localStorage.setItem("cart_items", JSON.stringify(state.items));
+      }
+    },
+    removeProduct: (state, action) => {
+      state.items = state.items.filter((item) => item.id !== action.payload);
+      localStorage.setItem("cart_items", JSON.stringify(state.items));
+    },
+    updateQuantity: (
+      state,
+      action: PayloadAction<{ id: string; quantity: number }>,
+    ) => {
+      const { id, quantity } = action.payload;
+
+      if (quantity <= 0) {
+        state.items = state.items.filter((item) => item.id !== id);
+        return;
+      }
+
+      const updateProduct = state.items.find((item) => item.id === id);
+      if (updateProduct) {
+        updateProduct.quantity = quantity;
       }
     },
     openCart: (state) => {
@@ -46,5 +76,6 @@ const cartSlice = createSlice({
   },
 });
 
-export const { addProduct,openCart,closeCart,toggleCart} = cartSlice.actions;
+export const { addProduct, openCart, closeCart, toggleCart, removeProduct,updateQuantity } =
+  cartSlice.actions;
 export default cartSlice.reducer;
